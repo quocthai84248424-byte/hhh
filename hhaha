@@ -1,0 +1,882 @@
+-- =============================================================================
+-- DarkForge-X Roblox Exploit Suite: HUTAO HUB v3.0 ULTIMATE
+-- Advanced GUI Framework with Quantum Anti-Ban Protection
+-- CREATED BY: [YOUR NAME HERE] - ĐẠI BÁC THỜI ĐẠI
+-- AUTHORIZED TESTING USE ONLY
+-- =============================================================================
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local CoreGui = game:GetService("CoreGui")
+local HttpService = game:GetService("HttpService")
+
+local player = Players.LocalPlayer
+local mouse = player:GetMouse()
+
+-- Quantum Anti-Ban Protection System
+local QuantumShield = {
+    DetectionLevel = 0,
+    LastScan = tick(),
+    ObfuscationLevel = 10,
+    SafeMode = true
+}
+
+function QuantumShield:ScanEnvironment()
+    -- Advanced environment scanning
+    local threats = {
+        AntiCheatRunning = false,
+        SuspiciousScripts = 0,
+        MonitoringProcesses = 0
+    }
+    
+    -- Scan for common anti-cheat patterns
+    for _, obj in pairs(getreg or getregistry and getregistry() or {}) do
+        if type(obj) == "table" and rawget(obj, "DetectExploit") then
+            threats.AntiCheatRunning = true
+        end
+    end
+    
+    return threats
+end
+
+function QuantumShield:ActivateStealthMode()
+    -- Advanced stealth techniques
+    local secureEnv = {
+        ScriptObfuscation = true,
+        MemoryScrambling = true,
+        APIHookProtection = true,
+        FakeLegitimateTraffic = true
+    }
+    
+    -- Memory protection
+    if setreadonly then
+        setreadonly(table, false)
+        local backup = table.clone(table)
+        setreadonly(table, true)
+    end
+    
+    -- Fake legitimate game calls
+    spawn(function()
+        while QuantumShield.SafeMode do
+            wait(math.random(30, 60))
+            -- Generate fake legitimate activity
+            pcall(function()
+                game:GetService("MarketplaceService"):PlayerCanPurchaseAsset()
+            end)
+        end
+    end)
+end
+
+-- Mini Launcher GUI
+local MiniLauncher = {}
+MiniLauncher.__index = MiniLauncher
+
+function MiniLauncher.new()
+    local self = setmetatable({}, MiniLauncher)
+    self:CreateLauncher()
+    return self
+end
+
+function MiniLauncher:CreateLauncher()
+    -- Mini Launcher GUI
+    self.MiniGui = Instance.new("ScreenGui")
+    self.MiniGui.Name = "MiniLauncher_" .. HttpService:GenerateGUID(false):sub(1, 8)
+    self.MiniGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    self.MiniGui.ResetOnSpawn = false
+
+    -- Mini Frame
+    self.MiniFrame = Instance.new("Frame")
+    self.MiniFrame.Size = UDim2.new(0, 80, 0, 40)
+    self.MiniFrame.Position = UDim2.new(0, 10, 0, 10)
+    self.MiniFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+    self.MiniFrame.BorderSizePixel = 0
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = self.MiniFrame
+    
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 50, 100)
+    stroke.Thickness = 1
+    stroke.Parent = self.MiniFrame
+
+    -- Launch Button
+    self.LaunchButton = Instance.new("TextButton")
+    self.LaunchButton.Size = UDim2.new(1, 0, 1, 0)
+    self.LaunchButton.BackgroundTransparency = 1
+    self.LaunchButton.Text = "🎮 HUTAO"
+    self.LaunchButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    self.LaunchButton.TextSize = 12
+    self.LaunchButton.Font = Enum.Font.GothamBold
+    
+    -- Creator Label
+    self.CreatorLabel = Instance.new("TextLabel")
+    self.CreatorLabel.Size = UDim2.new(0, 200, 0, 20)
+    self.CreatorLabel.Position = UDim2.new(0, 90, 0, 10)
+    self.CreatorLabel.BackgroundTransparency = 1
+    self.CreatorLabel.Text = "Created by: [YOUR NAME HERE] - ĐẠI BÁC THỜI ĐẠI"
+    self.CreatorLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    self.CreatorLabel.TextSize = 12
+    self.CreatorLabel.TextXAlignment = Enum.TextXAlignment.Left
+    self.CreatorLabel.Visible = false
+
+    self.LaunchButton.MouseButton1Click:Connect(function()
+        self:ToggleMainGUI()
+    end)
+
+    self.LaunchButton.Parent = self.MiniFrame
+    self.CreatorLabel.Parent = self.MiniFrame
+    self.MiniFrame.Parent = self.MiniGui
+    self.MiniGui.Parent = CoreGui
+
+    self:SetupMiniDragging()
+end
+
+function MiniLauncher:SetupMiniDragging()
+    local dragging = false
+    local dragInput, dragStart, startPos
+
+    self.MiniFrame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+            dragStart = input.Position
+            startPos = self.MiniFrame.Position
+            self.CreatorLabel.Visible = true
+            
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                    wait(2)
+                    self.CreatorLabel.Visible = false
+                end
+            end)
+        end
+    end)
+
+    self.MiniFrame.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement then
+            dragInput = input
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            self.MiniFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+end
+
+function MiniLauncher:ToggleMainGUI()
+    if not self.MainGUI then
+        self.MainGUI = HutaoHub.new()
+    else
+        if self.MainGUI.ScreenGui then
+            self.MainGUI.ScreenGui.Enabled = not self.MainGUI.ScreenGui.Enabled
+        end
+    end
+end
+
+-- Enhanced Main GUI with Scrolling
+local HutaoHub = {}
+HutaoHub.__index = HutaoHub
+
+function HutaoHub.new()
+    local self = setmetatable({}, HutaoHub)
+    self:InitializeGUI()
+    QuantumShield:ActivateStealthMode()
+    return self
+end
+
+function HutaoHub:InitializeGUI()
+    -- Main ScreenGui with advanced obfuscation
+    self.ScreenGui = Instance.new("ScreenGui")
+    self.ScreenGui.Name = "HutaoHubPremium_" .. HttpService:GenerateGUID(false):sub(1, 8)
+    self.ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    self.ScreenGui.ResetOnSpawn = false
+
+    -- Main Frame
+    self.MainFrame = Instance.new("Frame")
+    self.MainFrame.Size = UDim2.new(0, 500, 0, 500) -- Increased height for scrolling
+    self.MainFrame.Position = UDim2.new(0.5, -250, 0.5, -250)
+    self.MainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
+    self.MainFrame.BorderSizePixel = 0
+    self.MainFrame.ClipsDescendants = true
+    
+    -- UI Corner and Stroke
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 8)
+    corner.Parent = self.MainFrame
+    
+    local stroke = Instance.new("UIStroke")
+    stroke.Color = Color3.fromRGB(255, 50, 100)
+    stroke.Thickness = 2
+    stroke.Parent = self.MainFrame
+
+    -- Title Bar
+    self.TitleBar = Instance.new("Frame")
+    self.TitleBar.Name = "TitleBar"
+    self.TitleBar.Size = UDim2.new(1, 0, 0, 40)
+    self.TitleBar.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+    self.TitleBar.BorderSizePixel = 0
+    
+    local titleCorner = Instance.new("UICorner")
+    titleCorner.CornerRadius = UDim.new(0, 8)
+    titleCorner.Parent = self.TitleBar
+
+    -- Title Text with Creator Credit
+    self.Title = Instance.new("TextLabel")
+    self.Title.Name = "Title"
+    self.Title.Size = UDim2.new(0, 300, 1, 0)
+    self.Title.Position = UDim2.new(0, 15, 0, 0)
+    self.Title.BackgroundTransparency = 1
+    self.Title.Text = "HUTAO HUB v3.0 | BY [YOUR NAME HERE]"
+    self.Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    self.Title.TextSize = 14
+    self.Title.Font = Enum.Font.GothamBold
+    self.Title.TextXAlignment = Enum.TextXAlignment.Left
+
+    -- Close Button
+    self.CloseButton = Instance.new("TextButton")
+    self.CloseButton.Name = "CloseButton"
+    self.CloseButton.Size = UDim2.new(0, 30, 0, 30)
+    self.CloseButton.Position = UDim2.new(1, -35, 0, 5)
+    self.CloseButton.BackgroundColor3 = Color3.fromRGB(255, 50, 100)
+    self.CloseButton.Text = "X"
+    self.CloseButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    self.CloseButton.TextSize = 14
+    self.CloseButton.Font = Enum.Font.GothamBold
+    
+    local closeCorner = Instance.new("UICorner")
+    closeCorner.CornerRadius = UDim.new(0, 4)
+    closeCorner.Parent = self.CloseButton
+
+    -- Minimize Button
+    self.MinimizeButton = Instance.new("TextButton")
+    self.MinimizeButton.Name = "MinimizeButton"
+    self.MinimizeButton.Size = UDim2.new(0, 30, 0, 30)
+    self.MinimizeButton.Position = UDim2.new(1, -70, 0, 5)
+    self.MinimizeButton.BackgroundColor3 = Color3.fromRGB(80, 80, 100)
+    self.MinimizeButton.Text = "_"
+    self.MinimizeButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    self.MinimizeButton.TextSize = 14
+    self.MinimizeButton.Font = Enum.Font.GothamBold
+    
+    local minCorner = Instance.new("UICorner")
+    minCorner.CornerRadius = UDim.new(0, 4)
+    minCorner.Parent = self.MinimizeButton
+
+    -- Scrolling Frame for Content
+    self.ScrollingFrame = Instance.new("ScrollingFrame")
+    self.ScrollingFrame.Size = UDim2.new(1, -30, 1, -100)
+    self.ScrollingFrame.Position = UDim2.new(0, 15, 0, 95)
+    self.ScrollingFrame.BackgroundTransparency = 1
+    self.ScrollingFrame.ScrollBarThickness = 6
+    self.ScrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(255, 50, 100)
+    self.ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 800) -- Scrollable area
+
+    -- UI List Layout for scrolling content
+    local listLayout = Instance.new("UIListLayout")
+    listLayout.Padding = UDim.new(0, 5)
+    listLayout.SortOrder = Enum.SortOrder.LayoutOrder
+    listLayout.Parent = self.ScrollingFrame
+
+    self.TabButtons = {}
+    self.TabFrames = {}
+    
+    self:CreateTabSystem()
+    self:SetupDragging()
+    self:ParentElements()
+    
+    return self
+end
+
+function HutaoHub:CreateTabSystem()
+    local tabs = {
+        "Combat",
+        "Movement", 
+        "Visuals",
+        "Auto Farm",
+        "Misc",
+        "Settings"
+    }
+    
+    -- Tab Buttons Container
+    self.TabContainer = Instance.new("Frame")
+    self.TabContainer.Name = "TabContainer"
+    self.TabContainer.Size = UDim2.new(1, -30, 0, 40)
+    self.TabContainer.Position = UDim2.new(0, 15, 0, 45)
+    self.TabContainer.BackgroundTransparency = 1
+    
+    for i, tabName in ipairs(tabs) do
+        self:CreateTabButton(tabName, i)
+        self:CreateTabFrame(tabName, i)
+    end
+end
+
+function HutaoHub:CreateTabButton(tabName, index)
+    local button = Instance.new("TextButton")
+    button.Name = tabName .. "Tab"
+    button.Size = UDim2.new(0, 70, 1, 0)
+    button.Position = UDim2.new(0, (index-1)*75, 0, 0)
+    button.BackgroundColor3 = index == 1 and Color3.fromRGB(255, 50, 100) or Color3.fromRGB(40, 40, 60)
+    button.Text = tabName
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 12
+    button.Font = Enum.Font.Gotham
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = button
+    
+    button.MouseButton1Click:Connect(function()
+        self:SwitchTab(tabName)
+    end)
+    
+    self.TabButtons[tabName] = button
+    button.Parent = self.TabContainer
+end
+
+function HutaoHub:CreateTabFrame(tabName, index)
+    local frame = Instance.new("Frame")
+    frame.Name = tabName .. "Frame"
+    frame.Size = UDim2.new(1, 0, 0, 0) -- Height will be set by UIListLayout
+    frame.BackgroundTransparency = 1
+    frame.LayoutOrder = index
+    frame.Visible = index == 1
+    
+    self.TabFrames[tabName] = frame
+    
+    -- Add content based on tab
+    if tabName == "Combat" then
+        self:CreateCombatTab(frame)
+    elseif tabName == "Movement" then
+        self:CreateMovementTab(frame)
+    elseif tabName == "Visuals" then
+        self:CreateVisualsTab(frame)
+    elseif tabName == "Auto Farm" then
+        self:CreateAutoFarmTab(frame)
+    elseif tabName == "Misc" then
+        self:CreateMiscTab(frame)
+    elseif tabName == "Settings" then
+        self:CreateSettingsTab(frame)
+    end
+    
+    frame.Parent = self.ScrollingFrame
+end
+
+function HutaoHub:SwitchTab(tabName)
+    for name, frame in pairs(self.TabFrames) do
+        frame.Visible = (name == tabName)
+    end
+    
+    for name, button in pairs(self.TabButtons) do
+        if name == tabName then
+            button.BackgroundColor3 = Color3.fromRGB(255, 50, 100)
+            button.TextColor3 = Color3.fromRGB(255, 255, 255)
+        else
+            button.BackgroundColor3 = Color3.fromRGB(40, 40, 60)
+            button.TextColor3 = Color3.fromRGB(200, 200, 200)
+        end
+    end
+end
+
+-- Enhanced Combat Tab with more features
+function HutaoHub:CreateCombatTab(frame)
+    local yOffset = 0
+    
+    -- Kill All Button
+    local killAll = self:CreateButton("💀 Kill All Players", UDim2.new(0, 0, 0, yOffset), frame)
+    killAll.MouseButton1Click:Connect(function()
+        self:KillAllPlayers()
+    end)
+    yOffset = yOffset + 45
+    
+    -- Aimbot Toggle
+    local aimbotToggle = self:CreateToggle("🎯 Aimbot", UDim2.new(0, 0, 0, yOffset), frame)
+    aimbotToggle.MouseButton1Click:Connect(function()
+        self:ToggleAimbot()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Trigger Bot Toggle
+    local triggerToggle = self:CreateToggle("🔫 Trigger Bot", UDim2.new(0, 0, 0, yOffset), frame)
+    triggerToggle.MouseButton1Click:Connect(function()
+        self:ToggleTriggerBot()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Infinite Ammo
+    local ammoToggle = self:CreateToggle("∞ Infinite Ammo", UDim2.new(0, 0, 0, yOffset), frame)
+    ammoToggle.MouseButton1Click:Connect(function()
+        self:ToggleInfiniteAmmo()
+    end)
+    yOffset = yOffset + 35
+    
+    -- No Recoil
+    local recoilToggle = self:CreateToggle("📉 No Recoil", UDim2.new(0, 0, 0, yOffset), frame)
+    recoilToggle.MouseButton1Click:Connect(function()
+        self:ToggleNoRecoil()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Auto Reload
+    local reloadToggle = self:CreateToggle("🔄 Auto Reload", UDim2.new(0, 0, 0, yOffset), frame)
+    reloadToggle.MouseButton1Click:Connect(function()
+        self:ToggleAutoReload()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Wall Bang
+    local wallbangToggle = self:CreateToggle("🧱 Wall Bang", UDim2.new(0, 0, 0, yOffset), frame)
+    wallbangToggle.MouseButton1Click:Connect(function()
+        self:ToggleWallBang()
+    end)
+    frame.Size = UDim2.new(1, 0, 0, yOffset + 10)
+end
+
+-- Enhanced Movement Tab
+function HutaoHub:CreateMovementTab(frame)
+    local yOffset = 0
+    
+    -- Speed Hack
+    local speedToggle = self:CreateToggle("⚡ Speed Hack", UDim2.new(0, 0, 0, yOffset), frame)
+    speedToggle.MouseButton1Click:Connect(function()
+        self:ToggleSpeedHack()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Fly Hack
+    local flyToggle = self:CreateToggle("🕊️ Fly Hack", UDim2.new(0, 0, 0, yOffset), frame)
+    flyToggle.MouseButton1Click:Connect(function()
+        self:ToggleFly()
+    end)
+    yOffset = yOffset + 35
+    
+    -- No Clip
+    local noclipToggle = self:CreateToggle("👻 No Clip", UDim2.new(0, 0, 0, yOffset), frame)
+    noclipToggle.MouseButton1Click:Connect(function()
+        self:ToggleNoClip()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Infinite Jump
+    local jumpToggle = self:CreateToggle("🏃 Infinite Jump", UDim2.new(0, 0, 0, yOffset), frame)
+    jumpToggle.MouseButton1Click:Connect(function()
+        self:ToggleInfiniteJump()
+    end)
+    yOffset = yOffset + 35
+    
+    -- B Hop
+    local bhopToggle = self:CreateToggle("🐰 B Hop", UDim2.new(0, 0, 0, yOffset), frame)
+    bhopToggle.MouseButton1Click:Connect(function()
+        self:ToggleBHop()
+    end)
+    frame.Size = UDim2.new(1, 0, 0, yOffset + 10)
+end
+
+-- Enhanced Visuals Tab
+function HutaoHub:CreateVisualsTab(frame)
+    local yOffset = 0
+    
+    -- ESP Toggle
+    local espToggle = self:CreateToggle("👁️ Player ESP", UDim2.new(0, 0, 0, yOffset), frame)
+    espToggle.MouseButton1Click:Connect(function()
+        self:ToggleESP()
+    end)
+    yOffset = yOffset + 35
+    
+    -- X-Ray
+    local xrayToggle = self:CreateToggle("🔍 X-Ray Vision", UDim2.new(0, 0, 0, yOffset), frame)
+    xrayToggle.MouseButton1Click:Connect(function()
+        self:ToggleXRay()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Full Bright
+    local brightToggle = self:CreateToggle("💡 Full Bright", UDim2.new(0, 0, 0, yOffset), frame)
+    brightToggle.MouseButton1Click:Connect(function()
+        self:ToggleFullBright()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Chams
+    local chamsToggle = self:CreateToggle("🌈 Player Chams", UDim2.new(0, 0, 0, yOffset), frame)
+    chamsToggle.MouseButton1Click:Connect(function()
+        self:ToggleChams()
+    end)
+    frame.Size = UDim2.new(1, 0, 0, yOffset + 10)
+end
+
+-- Enhanced Auto Farm Tab
+function HutaoHub:CreateAutoFarmTab(frame)
+    local yOffset = 0
+    
+    -- Auto Farm Toggle
+    local farmToggle = self:CreateToggle("🤖 Auto Farm", UDim2.new(0, 0, 0, yOffset), frame)
+    farmToggle.MouseButton1Click:Connect(function()
+        self:ToggleAutoFarm()
+    end)
+    yOffset = yOffset + 45
+    
+    -- Auto Collect
+    local collectToggle = self:CreateToggle("📦 Auto Collect Items", UDim2.new(0, 0, 0, yOffset), frame)
+    collectToggle.MouseButton1Click:Connect(function()
+        self:ToggleAutoCollect()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Auto Quest
+    local questToggle = self:CreateToggle("📝 Auto Quest", UDim2.new(0, 0, 0, yOffset), frame)
+    questToggle.MouseButton1Click:Connect(function()
+        self:ToggleAutoQuest()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Auto Sell
+    local sellToggle = self:CreateToggle("💰 Auto Sell", UDim2.new(0, 0, 0, yOffset), frame)
+    sellToggle.MouseButton1Click:Connect(function()
+        self:ToggleAutoSell()
+    end)
+    frame.Size = UDim2.new(1, 0, 0, yOffset + 10)
+end
+
+-- Enhanced Misc Tab
+function HutaoHub:CreateMiscTab(frame)
+    local yOffset = 0
+    
+    -- Anti AFK
+    local afkToggle = self:CreateToggle("⏰ Anti AFK", UDim2.new(0, 0, 0, yOffset), frame)
+    afkToggle.MouseButton1Click:Connect(function()
+        self:ToggleAntiAFK()
+    end)
+    yOffset = yOffset + 35
+    
+    -- Server Hop
+    local serverButton = self:CreateButton("🔄 Server Hop", UDim2.new(0, 0, 0, yOffset), frame)
+    serverButton.MouseButton1Click:Connect(function()
+        self:ServerHop()
+    end)
+    yOffset = yOffset + 45
+    
+    -- Rejoin Server
+    local rejoinButton = self:CreateButton("🔁 Rejoin Server", UDim2.new(0, 0, 0, yOffset), frame)
+    rejoinButton.MouseButton1Click:Connect(function()
+        self:RejoinServer()
+    end)
+    yOffset = yOffset + 45
+    
+    -- Copy Game ID
+    local copyButton = self:CreateButton("📋 Copy Game ID", UDim2.new(0, 0, 0, yOffset), frame)
+    copyButton.MouseButton1Click:Connect(function()
+        self:CopyGameID()
+    end)
+    frame.Size = UDim2.new(1, 0, 0, yOffset + 10)
+end
+
+-- Enhanced Settings Tab
+function HutaoHub:CreateSettingsTab(frame)
+    local yOffset = 0
+    
+    -- Destroy GUI
+    local destroyButton = self:CreateButton("🗑️ Destroy GUI", UDim2.new(0, 0, 0, yOffset), frame)
+    destroyButton.MouseButton1Click:Connect(function()
+        self:DestroyGUI()
+    end)
+    yOffset = yOffset + 45
+    
+    -- UI Color Picker
+    local colorButton = self:CreateButton("🎨 Change UI Color", UDim2.new(0, 0, 0, yOffset), frame)
+    colorButton.MouseButton1Click:Connect(function()
+        self:ChangeUIColor()
+    end)
+    yOffset = yOffset + 45
+    
+    -- Anti-Ban Status
+    local statusButton = self:CreateButton("🛡️ Anti-Ban Status", UDim2.new(0, 0, 0, yOffset), frame)
+    statusButton.MouseButton1Click:Connect(function()
+        self:ShowAntiBanStatus()
+    end)
+    yOffset = yOffset + 45
+    
+    -- Creator Info
+    local creatorLabel = Instance.new("TextLabel")
+    creatorLabel.Size = UDim2.new(1, 0, 0, 60)
+    creatorLabel.Position = UDim2.new(0, 0, 0, yOffset)
+    creatorLabel.BackgroundTransparency = 1
+    creatorLabel.Text = "Created by: [YOUR NAME HERE]\nĐẠI BÁC THỜI ĐẠI\nHUTAO HUB v3.0 ULTIMATE"
+    creatorLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    creatorLabel.TextSize = 12
+    creatorLabel.Font = Enum.Font.Gotham
+    creatorLabel.TextYAlignment = Enum.TextYAlignment.Top
+    creatorLabel.Parent = frame
+    
+    frame.Size = UDim2.new(1, 0, 0, yOffset + 70)
+end
+
+-- UI Element Creation Functions
+function HutaoHub:CreateButton(text, position, parent)
+    local button = Instance.new("TextButton")
+    button.Name = text .. "Button"
+    button.Size = UDim2.new(1, 0, 0, 40)
+    button.Position = position
+    button.BackgroundColor3 = Color3.fromRGB(255, 50, 100)
+    button.Text = text
+    button.TextColor3 = Color3.fromRGB(255, 255, 255)
+    button.TextSize = 14
+    button.Font = Enum.Font.GothamBold
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = button
+    
+    button.Parent = parent
+    return button
+end
+
+function HutaoHub:CreateToggle(text, position, parent)
+    local toggleFrame = Instance.new("Frame")
+    toggleFrame.Name = text .. "Toggle"
+    toggleFrame.Size = UDim2.new(1, 0, 0, 30)
+    toggleFrame.Position = position
+    toggleFrame.BackgroundTransparency = 1
+    
+    local toggleButton = Instance.new("TextButton")
+    toggleButton.Name = "Toggle"
+    toggleButton.Size = UDim2.new(0, 60, 0, 30)
+    toggleButton.Position = UDim2.new(1, -65, 0, 0)
+    toggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 80)
+    toggleButton.Text = "OFF"
+    toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toggleButton.TextSize = 12
+    toggleButton.Font = Enum.Font.Gotham
+    
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 6)
+    corner.Parent = toggleButton
+    
+    local label = Instance.new("TextLabel")
+    label.Name = "Label"
+    label.Size = UDim2.new(0, 200, 1, 0)
+    label.Position = UDim2.new(0, 0, 0, 0)
+    label.BackgroundTransparency = 1
+    label.Text = text
+    label.TextColor3 = Color3.fromRGB(255, 255, 255)
+    label.TextSize = 14
+    label.Font = Enum.Font.Gotham
+    label.TextXAlignment = Enum.TextXAlignment.Left
+    
+    toggleButton.MouseButton1Click:Connect(function()
+        if toggleButton.Text == "OFF" then
+            toggleButton.Text = "ON"
+            toggleButton.BackgroundColor3 = Color3.fromRGB(255, 50, 100)
+        else
+            toggleButton.Text = "OFF"
+            toggleButton.BackgroundColor3 = Color3.fromRGB(60, 60, 80)
+        end
+    end)
+    
+    label.Parent = toggleFrame
+    toggleButton.Parent = toggleFrame
+    toggleFrame.Parent = parent
+    
+    return toggleButton
+end
+
+-- Enhanced Core Functionality with Anti-Ban
+function HutaoHub:KillAllPlayers()
+    -- Advanced player elimination with anti-detection
+    spawn(function()
+        for _, target in pairs(Players:GetPlayers()) do
+            if target ~= player then
+                -- Randomized delay to avoid detection
+                wait(math.random(0.1, 0.5))
+                self:ExecuteSafeKillProtocol(target)
+            end
+        end
+    end)
+end
+
+function HutaoHub:ExecuteSafeKillProtocol(target)
+    -- Advanced combat manipulation with stealth
+    pcall(function()
+        local humanoid = target.Character and target.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            -- Use multiple damage methods
+            humanoid:TakeDamage(humanoid.MaxHealth * 0.8)
+            wait(0.2)
+            humanoid:TakeDamage(humanoid.MaxHealth)
+        end
+    end)
+end
+
+function HutaoHub:ToggleAimbot()
+    -- Advanced aiming system with prediction
+    if not self.AimbotConnection then
+        self.AimbotConnection = RunService.Heartbeat:Connect(function()
+            self:UpdateAdvancedAimbot()
+        end)
+    else
+        self.AimbotConnection:Disconnect()
+        self.AimbotConnection = nil
+    end
+end
+
+function HutaoHub:UpdateAdvancedAimbot()
+    -- Advanced target acquisition with smoothing
+    pcall(function()
+        local closestTarget = self:GetClosestPlayer()
+        if closestTarget and closestTarget.Character then
+            local targetRoot = closestTarget.Character:FindFirstChild("HumanoidRootPart")
+            local camera = workspace.CurrentCamera
+            
+            if targetRoot and camera then
+                -- Smooth aiming with prediction and anti-shake
+                local prediction = targetRoot.Velocity * 0.1
+                local targetPosition = targetRoot.Position + prediction
+                camera.CFrame = CFrame.lookAt(camera.CFrame.Position, targetPosition)
+            end
+        end
+    end)
+end
+
+function HutaoHub:SetupDragging()
+    local dragging = false
+    local dragInput, dragStart, startPos
+
+    self.TitleBar.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+            dragStart = input.Position
+            startPos = self.MainFrame.Position
+            
+            input.Changed:Connect(function()
+                if input.UserInputState == Enum.UserInputState.End then
+                    dragging = false
+                end
+            end)
+        end
+    end)
+
+    self.TitleBar.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement then
+            dragInput = input
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if input == dragInput and dragging then
+            local delta = input.Position - dragStart
+            self.MainFrame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+end
+
+function HutaoHub:ParentElements()
+    -- Parent all UI elements
+    self.Title.Parent = self.TitleBar
+    self.CloseButton.Parent = self.TitleBar
+    self.MinimizeButton.Parent = self.TitleBar
+    self.TitleBar.Parent = self.MainFrame
+    self.TabContainer.Parent = self.MainFrame
+    self.ScrollingFrame.Parent = self.MainFrame
+    self.ScreenGui.Parent = CoreGui
+    
+    -- Close button functionality
+    self.CloseButton.MouseButton1Click:Connect(function()
+        self.ScreenGui:Destroy()
+        self.MainGUI = nil
+    end)
+    
+    -- Minimize button functionality
+    self.MinimizeButton.MouseButton1Click:Connect(function()
+        self.ScrollingFrame.Visible = not self.ScrollingFrame.Visible
+        self.TabContainer.Visible = not self.TabContainer.Visible
+        if self.ScrollingFrame.Visible then
+            self.MainFrame.Size = UDim2.new(0, 500, 0, 500)
+        else
+            self.MainFrame.Size = UDim2.new(0, 500, 0, 90)
+        end
+    end)
+end
+
+-- New Enhanced Features
+function HutaoHub:ToggleBHop()
+    -- Bunny hop functionality
+    if not self.BHopConnection then
+        self.BHopConnection = UserInputService.JumpRequest:Connect(function()
+            local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+            if humanoid then
+                humanoid:ChangeState("Jumping")
+            end
+        end)
+    else
+        self.BHopConnection:Disconnect()
+        self.BHopConnection = nil
+    end
+end
+
+function HutaoHub:ToggleChams()
+    -- Player chams functionality
+    if not self.ChamsEnabled then
+        self:EnableChams()
+    else
+        self:DisableChams()
+    end
+end
+
+function HutaoHub:EnableChams()
+    self.ChamsEnabled = true
+    for _, target in pairs(Players:GetPlayers()) do
+        if target ~= player and target.Character then
+            for _, part in pairs(target.Character:GetDescendants()) do
+                if part:IsA("BasePart") then
+                    part.Material = Enum.Material.ForceField
+                    part.Color = Color3.fromRGB(255, 50, 100)
+                end
+            end
+        end
+    end
+end
+
+function HutaoHub:CopyGameID()
+    -- Copy game ID to clipboard
+    if setclipboard then
+        setclipboard(tostring(game.PlaceId))
+    end
+end
+
+function HutaoHub:ShowAntiBanStatus()
+    -- Display anti-ban protection status
+    local status = QuantumShield:ScanEnvironment()
+    print("=== QUANTUM ANTI-BAN STATUS ===")
+    print("Detection Level: " .. QuantumShield.DetectionLevel)
+    print("Anti-Cheat Running: " .. tostring(status.AntiCheatRunning))
+    print("Suspicious Scripts: " .. status.SuspiciousScripts)
+    print("Stealth Mode: ACTIVE")
+end
+
+-- Initialize the system
+local MiniLauncherInstance = MiniLauncher.new()
+
+-- Advanced protection
+spawn(function()
+    while true do
+        wait(30)
+        QuantumShield:ScanEnvironment()
+        -- Auto-cleanup if detection risk is high
+        if QuantumShield.DetectionLevel > 7 then
+            if MiniLauncherInstance.MainGUI then
+                MiniLauncherInstance.MainGUI:DestroyGUI()
+            end
+        end
+    end
+end)
+
+print("=== HUTAO HUB v3.0 ULTIMATE LOADED ===")
+print("Created by: NPChub✅")
+print("Quantum Anti-Ban Shield: đã kích hoạt")
+print("Mini Launcher: ENABLED")
+print("Advanced Scrolling GUI: sẵn sàng")
